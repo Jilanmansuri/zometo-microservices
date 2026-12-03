@@ -1,18 +1,12 @@
 require("dotenv").config();
 
-const express =
-  require("express");
+const express = require("express");
 
-const cors =
-  require("cors");
+const cors = require("cors");
 
-const {
-  connectDB
-} = require("./config/db");
+const { connectDB } = require("./config/db");
 
-const {
-  connectRabbitMQ
-} = require("./rabbitmq/connection");
+const { connectRabbitMQ } = require("./rabbitmq/connection");
 
 const authRoutes =
   require("./routes/authRoutes");
@@ -25,9 +19,7 @@ const app =
 
 app.use(cors());
 
-app.use(
-  express.json()
-);
+app.use(express.json());
 
 
 app.get(
@@ -43,20 +35,13 @@ app.get(
 );
 
 
-app.use(
-  "/api/auth",
-  authRoutes
-);
-
-app.use(
-  "/api/orders",
-  orderRoutes
-);
+app.use("/api/auth", authRoutes);
 
 
-const PORT =
-  process.env.PORT ||
-  5001;
+app.use("/api/orders", orderRoutes);
+
+
+const PORT = process.env.PORT || 5001;
 
 
 const startServer =
